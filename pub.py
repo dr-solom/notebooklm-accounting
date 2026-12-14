@@ -1,7 +1,7 @@
 import json,sys,subprocess,os
 # args: id title summary src duration_sec date_label
 i,title,summary,src,dur,date_label=sys.argv[1:7]; dur=int(float(dur))
-os.chdir('/tmp/obsite')
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 subprocess.run(['cp',src,f'videos/{i}.mp4'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-ss',str(max(60,dur//3)),'-i',f'videos/{i}.mp4','-frames:v','1','-q:v','3',f'posters/{i}.jpg'],check=True)
 sz=os.path.getsize(f'videos/{i}.mp4')/1048576
